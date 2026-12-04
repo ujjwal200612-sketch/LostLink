@@ -280,7 +280,9 @@ const Dashboard = () => {
                   {inquiry.senderEmail ? (
                     <a
                       className="btn btn-primary btn-sm"
-                      href={`mailto:${inquiry.senderEmail}`}
+                      href={`https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(inquiry.senderEmail)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       <Mail size={15} />
                       <span>Contact Sender</span>
