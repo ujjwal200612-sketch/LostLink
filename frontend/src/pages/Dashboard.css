@@ -170,6 +170,73 @@
   overflow: hidden;
 }
 
+.received-inquiry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.received-inquiry:last-child {
+  border-bottom: none;
+}
+
+.received-inquiry-content {
+  min-width: 0;
+}
+
+.received-inquiry-content h3 {
+  color: var(--primary-navy);
+}
+
+.received-inquiry-message {
+  margin: 0.4rem 0;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.received-inquiry-sender,
+.received-inquiry-contact {
+  margin: 0.25rem 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.received-inquiry-contact {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.received-inquiry-contact a {
+  color: var(--accent-blue);
+  overflow-wrap: anywhere;
+}
+
+.received-inquiry-content small {
+  display: inline-block;
+  margin-top: 0.4rem;
+  color: var(--text-muted);
+}
+
+.received-inquiry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.received-inquiry-actions .btn {
+  text-decoration: none;
+}
+
+.received-inquiry-no-contact {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
 .dashboard-reports-error,
 .dashboard-empty-reports {
   padding: 1.5rem;
@@ -270,6 +337,15 @@
 @media (max-width: 768px) {
   .dashboard-metrics-grid {
     grid-template-columns: 1fr;
+  }
+
+  .received-inquiry {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .received-inquiry-actions {
+    justify-content: flex-start;
   }
 
   .table-responsive {

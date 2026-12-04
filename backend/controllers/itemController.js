@@ -380,9 +380,25 @@ const getMyInquiries = async (req, res, next) => {
 
     if (error) throw error;
 
+    const senderIds = [...new Set(data.map(inquiry => inquiry.sender_id).filter(Boolean))];
+    let sendersById = new Map();
+
+    if (senderIds.length > 0) {
+      const { data: senders, error: sendersError } = await supabase
+        .from('users')
+        .select('id, name, email, phone')
+        .in('id', senderIds);
+
+      if (sendersError) throw sendersError;
+      sendersById = new Map((senders || []).map(sender => [sender.id, sender]));
+    }
+
     const inquiries = data.map(inquiry => ({
       ...inquiry,
       itemTitle: userItems.find(item => item.id === inquiry.item_id)?.title || 'Unknown Item',
+      senderName: sendersById.get(inquiry.sender_id)?.name || '',
+      senderEmail: sendersById.get(inquiry.sender_id)?.email || '',
+      senderPhone: sendersById.get(inquiry.sender_id)?.phone || '',
     }));
 
     res.json({ success: true, inquiries });

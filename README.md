@@ -131,7 +131,7 @@ Open `http://localhost:5173`.
 | PUT    | `/api/items/:id`               | Update your report (authentication required)             |
 | DELETE | `/api/items/:id`               | Delete your report (authentication required)             |
 | POST   | `/api/items/:itemId/inquiries` | Send an inquiry (authentication required)                |
-| GET    | `/api/items/my/inquiries`      | View inquiries on your reports (authentication required) |
+| GET    | `/api/items/my/inquiries`      | View inquiries on your reports, including sender contact details (authentication required) |
 
 ---
 

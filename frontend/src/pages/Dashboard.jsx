@@ -247,13 +247,58 @@ const Dashboard = () => {
             inquiries.map((inquiry) => (
               <div
                 key={inquiry.id}
-                style={{ padding: '20px', borderBottom: '1px solid #eee' }}
+                className="received-inquiry"
               >
-                <h3>{inquiry.itemTitle || 'Your reported item'}</h3>
-                <p>{inquiry.message}</p>
-                <small>
-                  Received: {formatDateDDMMYYYY(inquiry.created_at)}
-                </small>
+                <div className="received-inquiry-content">
+                  <h3>{inquiry.itemTitle || 'Your reported item'}</h3>
+                  <p className="received-inquiry-message">{inquiry.message}</p>
+                  <p className="received-inquiry-sender">
+                    From: {inquiry.senderName || 'Name unavailable'}
+                  </p>
+                  {inquiry.senderEmail && (
+                    <p className="received-inquiry-contact">
+                      <Mail size={15} />
+                      <a href={`mailto:${inquiry.senderEmail}`}>{inquiry.senderEmail}</a>
+                    </p>
+                  )}
+                  {inquiry.senderPhone && (
+                    <p className="received-inquiry-contact">
+                      <Phone size={15} />
+                      <a href={`tel:${inquiry.senderPhone}`}>{inquiry.senderPhone}</a>
+                    </p>
+                  )}
+                  <small>Received: {formatDateDDMMYYYY(inquiry.created_at)}</small>
+                </div>
+                <div className="received-inquiry-actions">
+                  {inquiry.senderEmail ? (
+                    <a
+                      className="btn btn-primary btn-sm"
+                      href={`mailto:${inquiry.senderEmail}`}
+                    >
+                      <Mail size={15} />
+                      <span>Contact Sender</span>
+                    </a>
+                  ) : inquiry.senderPhone ? (
+                    <a
+                      className="btn btn-primary btn-sm"
+                      href={`tel:${inquiry.senderPhone}`}
+                    >
+                      <Phone size={15} />
+                      <span>Contact Sender</span>
+                    </a>
+                  ) : (
+                    <span className="received-inquiry-no-contact">No contact details available</span>
+                  )}
+                  {inquiry.senderEmail && inquiry.senderPhone && (
+                    <a
+                      className="btn btn-outline btn-sm"
+                      href={`tel:${inquiry.senderPhone}`}
+                    >
+                      <Phone size={15} />
+                      <span>Call Sender</span>
+                    </a>
+                  )}
+                </div>
               </div>
             ))
           )}
