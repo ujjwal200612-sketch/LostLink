@@ -7,10 +7,6 @@ import {
   MapPin,
   Clock,
   ShieldCheck,
-  Github,
-  Twitter,
-  Linkedin,
-  Instagram,
   Heart,
   ArrowUpRight,
   Sparkles,
@@ -64,46 +60,6 @@ const Footer = () => {
               {backendStatus === 'checking' && 'Connecting to Backend...'}
               {backendStatus === 'degraded' && 'Backend Service Degraded'}
             </span>
-          </div>
-
-          {/* Social Links */}
-          <div className="footer-socials">
-            <a
-              href="https://twitter.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-icon-btn"
-              aria-label="Twitter / X"
-            >
-              <Twitter size={18} />
-            </a>
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-icon-btn"
-              aria-label="GitHub"
-            >
-              <Github size={18} />
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-icon-btn"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={18} />
-            </a>
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-icon-btn"
-              aria-label="Instagram"
-            >
-              <Instagram size={18} />
-            </a>
           </div>
         </div>
 
